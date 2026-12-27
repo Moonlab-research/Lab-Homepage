@@ -2,6 +2,19 @@
 
 ## [Go to Homepage](https://moonlab-research.github.io/Lab-Homepage/)
 
+## Research publications
+
+The [Sync Google Scholar publications](.github/workflows/sync-scholar.yml) workflow runs daily and can also be started from the Actions tab. It updates `json_data/research-scholar.json` from [Jucheol Moon's Google Scholar profile](https://scholar.google.com/citations?user=0Yw0wbYAAAAJ&hl=en) and requests a rebuild of the existing GitHub Pages site. It uses the built-in GitHub Actions token and requires a repository that allows the workflow to push to the publishing branch.
+
+The Research page displays the Scholar list in publication order and keeps the abstracts and publisher links from `json_data/research.json` when titles match. It also displays any manually maintained entries that are absent from the profile. A blocked request or incomplete profile response leaves the last successful snapshot in place. The sync uses a single public profile request that supports up to 100 entries.
+
+To refresh the snapshot locally, run these commands in a Python virtual environment from the root of the repository.
+
+```sh
+python3 -m pip install -r scripts/requirements-scholar.txt
+python3 scripts/sync_scholar.py
+```
+
 ## Update Notice
 
 #### Jan 21st 2024
