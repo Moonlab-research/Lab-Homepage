@@ -18,8 +18,9 @@ from bs4 import BeautifulSoup
 PROFILE_ID = "0Yw0wbYAAAAJ"
 SCHOLAR_URL = "https://scholar.google.com/citations"
 SERPAPI_URL = "https://serpapi.com/search.json"
-OUTPUT = Path(__file__).resolve().parents[1] / "json_data" / "research-scholar.json"
-CURATED = OUTPUT.with_name("research.json")
+OUTPUT = Path(__file__).resolve().parents[1] / "json_data" / "research.json"
+SCHOLAR_ID = "Scholar citation ID"
+SCHOLAR_SOURCE = "Google Scholar"
 
 
 def citation_link(citation_id):
@@ -69,6 +70,7 @@ def parse_publications(html, encoding):
             "Venue": venue,
             "Publication date": year.get_text(strip=True) if year else "",
             "Link": citation_link(citation_id),
+            SCHOLAR_ID: citation_id,
         })
     return publications
 
@@ -115,7 +117,8 @@ def fetch_publications(api_key):
             title = article.get("title", "").strip()
             if not title:
                 raise ValueError("A publication is missing its title.")
-            link = citation_link(article.get("citation_id", ""))
+            citation_id = article.get("citation_id", "")
+            link = citation_link(citation_id)
             year = str(article.get("year") or "")
             venue = article.get("publication") or ""
             publications.setdefault(link, {
@@ -124,6 +127,7 @@ def fetch_publications(api_key):
                 "Venue": venue.removesuffix(f", {year}") if year else venue,
                 "Publication date": year,
                 "Link": link,
+                SCHOLAR_ID: citation_id,
             })
 
         next_page = result.get("serpapi_pagination", {}).get("next")
@@ -136,12 +140,11 @@ def fetch_publications(api_key):
         start = int(next_start)
 
 
-def fetch_description(link, api_key):
+def fetch_description(citation_id, api_key):
     if not api_key:
-        with urlopen(link, timeout=15) as response:
+        with urlopen(citation_link(citation_id), timeout=15) as response:
             return parse_description(response.read(), response.headers.get_content_charset())
 
-    citation_id = parse_qs(urlsplit(link).query)["citation_for_view"][0]
     result = fetch_serpapi(api_key, view_op="view_citation", citation_id=citation_id)
     citation = result.get("citation")
     if not isinstance(citation, dict) or not citation.get("title"):
@@ -154,23 +157,52 @@ def title_key(title):
     return "".join(character for character in normalize("NFKC", title).lower() if character.isalnum())
 
 
-def add_descriptions(publications, previous, curated, api_key):
-    curated_titles = {title_key(paper["Title"]) for paper in curated if paper.get("Description")}
-    saved = {paper["Link"]: paper["Description"] for paper in previous if paper.get("Description")}
-    for paper in publications:
-        if paper["Link"] in saved:
-            paper["Description"] = saved[paper["Link"]]
+def merge_publications(scholar, previous):
+    current_ids = {paper[SCHOLAR_ID] for paper in scholar}
+    by_citation_id = {paper[SCHOLAR_ID]: index for index, paper in enumerate(previous) if paper.get(SCHOLAR_ID)}
+    by_title = {
+        title_key(paper["Title"]): index for index, paper in enumerate(previous)
+        if paper.get(SCHOLAR_ID) not in current_ids
+    }
+    used = set()
+    publications = []
+    for paper in scholar:
+        citation_id = paper[SCHOLAR_ID]
+        index = by_citation_id.get(citation_id)
+        if index is None:
+            index = by_title.get(title_key(paper["Title"]))
+        if index is None or index in used:
+            publications.append({**paper, "Source": SCHOLAR_SOURCE})
+            continue
 
+        used.add(index)
+        existing = previous[index]
+        if existing.get("Source") == SCHOLAR_SOURCE:
+            publications.append({**existing, **paper})
+        else:
+            merged = {**paper, **existing, SCHOLAR_ID: citation_id}
+            if not merged.get("Description") and paper.get("Description"):
+                merged["Description"] = paper["Description"]
+            publications.append(merged)
+
+    publications.extend(
+        paper for index, paper in enumerate(previous)
+        if index not in used and paper.get("Source") != SCHOLAR_SOURCE
+    )
+    return publications
+
+
+def add_descriptions(publications, current_ids, api_key):
     missing = [
         paper for paper in publications
-        if not paper.get("Description") and title_key(paper["Title"]) not in curated_titles
+        if not paper.get("Description") and paper.get(SCHOLAR_ID) in current_ids
     ]
     added = 0
     for index, paper in enumerate(missing):
         if index:
             sleep(1)
         try:
-            description = fetch_description(paper["Link"], api_key)
+            description = fetch_description(paper[SCHOLAR_ID], api_key)
         except (URLError, TimeoutError, ValueError) as error:
             if isinstance(error, HTTPError) and error.code in (404, 410):
                 continue
@@ -190,7 +222,7 @@ def main():
     api_key = os.environ.get("SERPAPI_API_KEY", "").strip()
     source = "SerpApi" if api_key else "Google Scholar"
     try:
-        publications = fetch_publications(api_key)
+        scholar = fetch_publications(api_key)
     except HTTPError as error:
         raise SystemExit(f"Could not fetch the publication list from {source}: HTTP {error.code}.") from None
     except (URLError, TimeoutError):
@@ -200,14 +232,14 @@ def main():
 
     old_snapshot = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else "[]"
     previous = json.loads(old_snapshot)
-    curated = json.loads(CURATED.read_text(encoding="utf-8"))
-    added = add_descriptions(publications, previous, curated, api_key)
-    snapshot = json.dumps(publications, ensure_ascii=False, indent=2) + "\n"
+    publications = merge_publications(scholar, previous)
+    added = add_descriptions(publications, {paper[SCHOLAR_ID] for paper in scholar}, api_key)
+    snapshot = json.dumps(publications, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     if old_snapshot != snapshot:
         with NamedTemporaryFile(mode="w", encoding="utf-8", dir=OUTPUT.parent, delete=False) as temp:
             temp.write(snapshot)
         Path(temp.name).replace(OUTPUT)
-    print(f"Read {len(publications)} Scholar publications via {source} and added {added} descriptions.")
+    print(f"Read {len(scholar)} Scholar publications via {source} and added {added} descriptions.")
 
 
 if __name__ == "__main__":

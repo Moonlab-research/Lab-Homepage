@@ -8,11 +8,16 @@
             "link":""
         },
         {
+            "title":"Deep Learning",
+            "subtitle":"CECS 458/558",
+            "description":"Foundational and advanced deep learning concepts. Introduction to neural networks, backpropagation, specialized neural network architectures, deep reinforcement learning, and large language models. Programming assignments to reinforce understanding."
+        },
+        {
             "title":"Advanced Artificial Intelligence",
             "subtitle":"CECS 551",
             "description":"Advanced concepts in artificial intelligence. Topics include machine learning, feedforward networks, regularization, optimization, convolution neural network, recurrent neural network, recursive neural network, and recent research topics.",
             "image":"",
             "link":""
-        }        
+        }
     ]
 }

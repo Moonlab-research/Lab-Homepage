@@ -1,74 +1,71 @@
-<!DOCTYPE HTML>
-<!--
-	Forty by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Ju Cheol Moon</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teaching | CSULB AI Lab</title>
+  <meta name="description" content="Artificial intelligence courses taught by Ju Cheol Moon at Cal State Long Beach.">
+  <meta name="theme-color" content="#f8f7f3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/lab.css">
+  <script defer src="functions/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="CSULB AI Lab home">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>CSULB AI Lab</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="group.html">People</a>
+      <a href="teaching.html" aria-current="page">Teaching</a>
+      <a href="contact.html">Contact</a>
+      </nav>
+      <a class="header-scholar" href="https://scholar.google.com/citations?user=0Yw0wbYAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+  <main id="main" tabindex="-1">
 
-				<!-- Header -->
-				<header id="header" class="alt">
-				</header>
+  <header class="page-intro shell">
+    <h1>Teaching</h1>
+    <p class="lead">Undergraduate and graduate courses in artificial intelligence at Cal State Long Beach.</p>
+  </header>
 
-				<!-- Menu -->
-				<nav id="menu">
-				</nav>
+  <section class="section shell page-section" aria-labelledby="courses-heading">
+    <h2 id="courses-heading">Courses</h2>
+    <div id="courses" class="course-grid" aria-busy="true">
+      <p class="state loading-message">Loading courses…</p>
+    </div>
+    <noscript><p>CECS 451 Artificial Intelligence, CECS 458/558 Deep Learning, and CECS 551 Advanced Artificial Intelligence.</p></noscript>
+  </section>
+  <section class="section shell page-section">
+    <div class="callout">
+      <div><h2>Course questions</h2><p>Contact Ju Cheol Moon for course information.</p></div>
+      <a class="button secondary" href="contact.html">Contact <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  </main>
 
-				<!-- Main -->
-				<div id="main">
-					<!-- Banner -->
-					<section id="one">
-						<div class="inner">
-							<header class="major">
-								<h1>Teaching</h1>
-							</header>
-							<span class="image main"><img src="images/pic11.jpg" alt="" /></span>
-							
-						</div>
-					</section>
-
-					<!-- Two -->
-					<section id="two">
-
-					</section>
-				</div>
-
-				<!-- Contact -->
-				<section id="contact-custom">
-				</section>
-
-				<!-- Footer -->
-				<footer id="footer">
-				</footer>
-
-			</div>
-
-			<!-- Scripts -->
-			<script type="module" src="functions/init.js"></script>
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="functions/main.js"></script>
-			<script src="functions/init.js"></script>
-			<script src="functions/teaching.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-			<script>
-				renderTeachingBoxes("two", "json_data/teaching.json")
-			</script>
-
-	</body>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="footer-brand" href="index.html">CSULB AI Lab</a>
+        <p>California State University, Long Beach</p>
+      </div>
+      <nav class="footer-links" aria-label="Lab links">
+        <a href="contact.html">Contact</a>
+        <a href="https://scholar.google.com/citations?user=0Yw0wbYAAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://github.com/Moonlab-research">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
 </html>

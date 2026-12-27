@@ -25,7 +25,7 @@ function renderLinks(link, thesis){
     }
 }
 
-function createGroupBox(img, name, email, description, link, thesis){
+function createGroupBox(img, name, description, link, thesis){
     let allLinks = renderLinks(link, thesis);
     return `
     <section style="width:100%;">
@@ -60,7 +60,7 @@ function createGroupBox(img, name, email, description, link, thesis){
 $.getJSON("json_data/group.json", function(json) {
     let r = "";
     json.data.forEach(member => {
-        r += createGroupBox(member.image, member.name, member.email, member.description, member.link, member.thesis);
+        r += createGroupBox(member.image, member.name, member.description, member.link, member.thesis);
     });
     document.getElementById("two").innerHTML = r;
 });

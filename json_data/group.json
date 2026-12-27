@@ -1,17 +1,15 @@
 {
     "data":[
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/debarati.jpeg",
+            "image": "assets/img/members/debarati.jpeg",
             "name": "Debarati Datta",
-            "email": "debaratidatta.77star@gmail.com",
             "description": "M.S. graduated Fall 2024",
             "link": "https://www.linkedin.com/in/debaratidatta77/",
             "thesis": ""
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/pratik.jpeg",
+            "image": "assets/img/members/pratik.jpeg",
             "name": "Pratik Jadhav",
-            "email": "pratikjadhav2726@gmail.com",
             "description": "M.S. graduated Fall 2024",
             "link": "https://www.linkedin.com/in/pratikjadhav2726/",
             "thesis": ""
@@ -19,55 +17,48 @@
         {
             "image": "",
             "name": "Megan Chung",
-            "email": "",
             "description": "B.S. graduated Spring 2024",
             "link": "https://www.linkedin.com/in/megan-chung-6491a1a9/",
             "thesis": ""
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/clay.jpeg",
+            "image": "assets/img/members/clay.jpeg",
             "name": "Clayton Asada",
-            "email": "casada94@gmail.com",
             "description": "M.S. graduated Spring 2024",
             "link": "https://www.linkedin.com/in/clayton-asada-46986ab1/",
             "thesis": ""
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/david.jpeg",
+            "image": "assets/img/members/david.jpeg",
             "name": "David Parkin",
-            "email": "parkindap@gmail.com",
             "thesis": "https://github.com/csulb-datascience/Sentiment-Analysis-for-RateMyProfessor",
             "description": "B.S. graduated Fall 2023",
             "link": "https://www.linkedin.com/in/david-parkin-916a1a202/"
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/daniel.jpeg",
+            "image": "assets/img/members/daniel.jpeg",
             "name": "Daniel Jo",
-            "email": "sungkeun.jo@gmail.com",
             "thesis": "https://github.com/csulb-datascience/Multi-criteria-Recommend-System",
             "description": "B.S. graduated Fall 2023",
             "link": "https://www.linkedin.com/in/danielskjo/"
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/jordan.jpeg",
+            "image": "assets/img/members/jordan.jpeg",
             "name": "Jordan Ali Hilado",
-            "email": "jordanalihilado@gmail.com",
             "thesis": "https://github.com/csulb-datascience/Fine-Tuning-on-Stable-Diffusion",
             "description": "B.S. graduated Fall 2023",
             "link": "https://www.linkedin.com/in/jordanhilado/"
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/ben.jpeg",
+            "image": "assets/img/members/ben.jpeg",
             "name": "Sunbeom (Ben) Kweon",
-            "email": "sunbeom.kweon@gmail.com",
             "thesis": "https://drive.google.com/file/d/1P9LmXE_DzFz0eCQWpUHwi1Z1Z2Frx8TS/view?usp=drive_link",
             "description": "B.S. graduated Fall 2023",
             "link": "https://www.linkedin.com/in/sunbeom-kweon/"
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/apurva.jpeg",
+            "image": "assets/img/members/apurva.jpeg",
             "name": "Apurva Jain",
-            "email": "apurvajain.kota@gmail.com",
             "thesis": "https://www.proquest.com/docview/2901362262",
             "description": "M.S. graduated Spring 2023",
             "link": "https://www.linkedin.com/in/apurva-jain22/"
@@ -75,91 +66,79 @@
         {
             "image": "",
             "name": "Patrick Wong",
-            "email": "",
             "thesis": "https://www.proquest.com/docview/2902842620",
             "description": "M.S. graduated Spring 2023",
             "link": ""
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/jacob.jpeg",
+            "image": "assets/img/members/jacob.jpeg",
             "name": "Jacob Azevedo",
-            "email": "jacobazevedojr@yahoo.com",
             "description": "B.S. graduated Spring 2022",
             "link": "https://www.linkedin.com/in/jacobazevedojr/"
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/mikayla.jpeg",
+            "image": "assets/img/members/mikayla.jpeg",
             "name": "Mikayla Freitas",
-            "email": "mikaylafreitas@gmail.com",
             "description": "B.S. graduated Spring 2022",
             "link": "https://www.linkedin.com/in/mikayla-freitas-29388615b/"
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/davide.jpeg",
+            "image": "assets/img/members/davide.jpeg",
             "name": "David Eaton",
-            "email": "davideaton@gmail.com",
             "description": "B.S. graduated Spring 2022",
             "link": "https://www.linkedin.com/in/davidaeaton/"
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/nelson.jpeg",
+            "image": "assets/img/members/nelson.jpeg",
             "name": "Nelson Minaya",
-            "email": "nminayarivera@gmail.com",
             "thesis": "https://www.proquest.com/docview/2647399893",
             "description": "M.S. graduated Fall 2021",
             "link": "https://www.linkedin.com/in/nelson-minaya-computer-science/"
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/eunice.jpeg",
+            "image": "assets/img/members/eunice.jpeg",
             "name": "Eunice Kang",
-            "email": "eunicemk3@gmail.com",
             "thesis": "https://www.proquest.com/docview/2647381597",
             "description": "M.S. graduated Fall 2021",
             "link": "https://www.linkedin.com/in/eunice-kang-79086897/"
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/nhat.jpeg",
+            "image": "assets/img/members/nhat.jpeg",
             "name": "Nhat Le",
-            "email": "nle5@nd.edu",
             "description": "B.S. graduated Spring 2021",
             "link": "https://www.linkedin.com/in/nl2/"
         },
         {
             "image": "",
             "name": "Harrison Yang",
-            "email": "oa.student@gmail.com",
             "thesis": "https://www.proquest.com/docview/2572581453",
             "description": "M.S. graduated Spring 2021",
             "link": "https://www.linkedin.com/in/harrisonyang/"
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/sella.jpeg",
+            "image": "assets/img/members/sella.jpeg",
             "name": "Sella Bae",
-            "email": "",
             "thesis": "https://www.proquest.com/docview/2572587378",
             "description": "M.S. graduated Spring 2021",
             "link": "https://www.linkedin.com/in/sellabae/"
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/grant.jpeg",
+            "image": "assets/img/members/grant.jpeg",
             "name": "Grant Chen",
-            "email": "azoe2@hotmail.com",
             "thesis": "https://www.proquest.com/docview/2492980138",
             "description": "M.S. graduated Summer 2020",
             "link": "https://www.linkedin.com/in/grantchen22977/"
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/taina.jpeg",
+            "image": "assets/img/members/taina.jpeg",
             "name": "Taina Coleman",
-            "email": "tainagdcoleman@gmail.com",
             "thesis": "https://www.proquest.com/docview/2447022763",
             "description": "M.S. graduated Spring 2020",
             "link": "https://www.linkedin.com/in/tainacoleman/"
         },
         {
-            "image": "https://raw.githubusercontent.com/csulb-datascience/Lab-Homepage/main/assets/img/members/ruben.jpeg",
+            "image": "assets/img/members/ruben.jpeg",
             "name": "Ruben Rosales",
-            "email": "ruben.ros14@gmail.com",
             "thesis": "https://www.proquest.com/docview/2458508910",
             "description": "M.S. graduated Spring 2020",
             "link": "https://www.linkedin.com/in/ruben-rosales-99575b9b/"

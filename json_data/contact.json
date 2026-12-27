@@ -1,6 +1,7 @@
 {
     "email": "jucheol.moon@csulb.edu",
     "phone": "(562)-985-8370",
+    "office": "ECS-545",
     "address": [
         "1250 Bellflower Blvd",
         "Long Beach, CA",
@@ -8,6 +9,6 @@
     ],
     "social": {
         "linkedIn": "https://www.linkedin.com/in/jucheol-moon-4129b110/",
-        "github": "https://github.com/csulb-datascience/"
+        "github": "https://github.com/Moonlab-research"
     }
 }
