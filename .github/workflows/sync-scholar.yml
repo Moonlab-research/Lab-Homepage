@@ -24,10 +24,15 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
 
-      - name: Fetch publications
+      - name: Install dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/scholar-venv"
           "$RUNNER_TEMP/scholar-venv/bin/python" -m pip install -r scripts/requirements-scholar.txt
+
+      - name: Fetch publications
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+        run: |
           "$RUNNER_TEMP/scholar-venv/bin/python" scripts/sync_scholar.py
 
       - name: Commit and push the snapshot

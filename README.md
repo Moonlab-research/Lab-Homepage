@@ -6,7 +6,9 @@
 
 The [Sync Google Scholar publications](.github/workflows/sync-scholar.yml) workflow runs daily and can also be started from the Actions tab. It updates `json_data/research-scholar.json` from [Jucheol Moon's Google Scholar profile](https://scholar.google.com/citations?user=0Yw0wbYAAAAJ&hl=en) and requests a rebuild of the existing GitHub Pages site. It uses the built-in GitHub Actions token and requires a repository that allows the workflow to push to the publishing branch.
 
-The Research page displays the Scholar list in publication order and keeps the abstracts and publisher links from `json_data/research.json` when titles match. It also displays any manually maintained entries that are absent from the profile. A blocked request or incomplete profile response leaves the last successful snapshot in place. The sync uses a single public profile request that supports up to 100 entries.
+The Research page displays the Scholar list in publication order and keeps the abstracts and publisher links from `json_data/research.json` when titles match. It also displays any manually maintained entries that are absent from the profile. The sync requests one public profile page of up to 100 entries. For papers without an existing abstract, it reads `Description` from the Scholar citation page. An incomplete profile response leaves the last successful snapshot in place. If a citation request fails, the publication list can still update with the descriptions already saved.
+
+If Google Scholar blocks direct citation requests, set the optional `SERPAPI_API_KEY` repository secret under **Settings → Secrets and variables → Actions** to use the [Scholar citation API](https://serpapi.com/google-scholar-author-citation) for details. For a local run, set `SERPAPI_API_KEY` in the environment. The key is only used by the sync script.
 
 To refresh the snapshot locally, run these commands in a Python virtual environment from the root of the repository.
 

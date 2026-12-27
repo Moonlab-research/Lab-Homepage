@@ -71,7 +71,10 @@ async function renderResearchBoxes(id, filePath, scholarPath) {
     const curatedByTitle = new Map(curated.map(paper => [publicationTitleKey(paper.Title), paper]));
     const scholarTitles = new Set(scholar.map(paper => publicationTitleKey(paper.Title)));
     const publications = [
-        ...scholar.map(paper => ({ ...paper, ...curatedByTitle.get(publicationTitleKey(paper.Title)) })),
+        ...scholar.map(paper => {
+            const existing = curatedByTitle.get(publicationTitleKey(paper.Title));
+            return { ...paper, ...existing, Description: existing?.Description || paper.Description };
+        }),
         ...curated.filter(paper => !scholarTitles.has(publicationTitleKey(paper.Title))),
     ];
 
