@@ -1,6 +1,6 @@
 # Lab Homepage
 
-## [Go to Homepage](https://csulb-datascience.github.io/Lab-Homepage/)
+## [Go to Homepage](https://moonlab-research.github.io/Lab-Homepage/)
 
 ## Update Notice
 
