@@ -17,8 +17,19 @@ from bs4 import BeautifulSoup
 
 PROFILE_ID = "0Yw0wbYAAAAJ"
 SCHOLAR_URL = "https://scholar.google.com/citations"
+SERPAPI_URL = "https://serpapi.com/search.json"
 OUTPUT = Path(__file__).resolve().parents[1] / "json_data" / "research-scholar.json"
 CURATED = OUTPUT.with_name("research.json")
+
+
+def citation_link(citation_id):
+    if not re.fullmatch(rf"{PROFILE_ID}:[A-Za-z0-9_-]+", citation_id):
+        raise ValueError("A publication is missing its Scholar citation ID.")
+    query = urlencode({
+        "user": PROFILE_ID, "hl": "en", "view_op": "view_citation",
+        "citation_for_view": citation_id,
+    })
+    return f"{SCHOLAR_URL}?{query}"
 
 
 def parse_publications(html, encoding):
@@ -37,8 +48,8 @@ def parse_publications(html, encoding):
         title = title_link.get_text(" ", strip=True)
         params = parse_qs(urlsplit(title_link["href"]).query)
         citation_id = params.get("citation_for_view", [""])[0]
-        if not title or not re.fullmatch(rf"{PROFILE_ID}:[A-Za-z0-9_-]+", citation_id):
-            raise ValueError("A publication is missing its title or Scholar citation ID.")
+        if not title:
+            raise ValueError("A publication is missing its title.")
         if citation_id in seen_ids:
             continue
         seen_ids.add(citation_id)
@@ -52,16 +63,12 @@ def parse_publications(html, encoding):
                 inline_year.decompose()
             venue = details[1].get_text(" ", strip=True)
         year = row.select_one(".gsc_a_y")
-        citation_query = urlencode({
-            "user": PROFILE_ID, "hl": "en", "view_op": "view_citation",
-            "citation_for_view": citation_id,
-        })
         publications.append({
             "Title": title,
             "Authors": authors,
             "Venue": venue,
             "Publication date": year.get_text(strip=True) if year else "",
-            "Link": f"{SCHOLAR_URL}?{citation_query}",
+            "Link": citation_link(citation_id),
         })
     return publications
 
@@ -77,18 +84,65 @@ def parse_description(html, encoding):
     return ""
 
 
+def fetch_serpapi(api_key, **parameters):
+    query = urlencode({
+        "engine": "google_scholar_author", "author_id": PROFILE_ID, "hl": "en",
+        "api_key": api_key, **parameters,
+    })
+    with urlopen(f"{SERPAPI_URL}?{query}", timeout=30) as response:
+        result = json.load(response)
+    if not isinstance(result, dict) or result.get("error"):
+        raise ValueError("SerpApi did not return a successful Scholar response.")
+    return result
+
+
+def fetch_publications(api_key):
+    if not api_key:
+        query = urlencode({
+            "user": PROFILE_ID, "hl": "en", "sortby": "pubdate", "pagesize": 100,
+        })
+        with urlopen(f"{SCHOLAR_URL}?{query}", timeout=30) as response:
+            return parse_publications(response.read(), response.headers.get_content_charset())
+
+    publications = {}
+    start = 0
+    while True:
+        result = fetch_serpapi(api_key, sort="pubdate", num=100, start=start)
+        articles = result.get("articles")
+        if not isinstance(articles, list) or not articles:
+            raise ValueError("SerpApi did not return the Scholar publication list.")
+        for article in articles:
+            title = article.get("title", "").strip()
+            if not title:
+                raise ValueError("A publication is missing its title.")
+            link = citation_link(article.get("citation_id", ""))
+            year = str(article.get("year") or "")
+            venue = article.get("publication") or ""
+            publications.setdefault(link, {
+                "Title": title,
+                "Authors": article.get("authors") or "",
+                "Venue": venue.removesuffix(f", {year}") if year else venue,
+                "Publication date": year,
+                "Link": link,
+            })
+
+        next_page = result.get("serpapi_pagination", {}).get("next")
+        if not next_page:
+            return list(publications.values())
+        offsets = parse_qs(urlsplit(next_page).query)
+        next_start = offsets.get("start", offsets.get("cstart", [""]))[0]
+        if not next_start.isdecimal() or int(next_start) <= start:
+            raise ValueError("SerpApi returned an invalid Scholar pagination offset.")
+        start = int(next_start)
+
+
 def fetch_description(link, api_key):
     if not api_key:
         with urlopen(link, timeout=15) as response:
             return parse_description(response.read(), response.headers.get_content_charset())
 
     citation_id = parse_qs(urlsplit(link).query)["citation_for_view"][0]
-    query = urlencode({
-        "engine": "google_scholar_author", "author_id": PROFILE_ID, "hl": "en",
-        "view_op": "view_citation", "citation_id": citation_id, "api_key": api_key,
-    })
-    with urlopen(f"https://serpapi.com/search.json?{query}", timeout=15) as response:
-        result = json.load(response)
+    result = fetch_serpapi(api_key, view_op="view_citation", citation_id=citation_id)
     citation = result.get("citation")
     if not isinstance(citation, dict) or not citation.get("title"):
         raise ValueError("The Scholar citation API did not return a citation.")
@@ -133,25 +187,27 @@ def add_descriptions(publications, previous, curated, api_key):
 
 
 def main():
-    profile_query = urlencode({
-        "user": PROFILE_ID, "hl": "en", "sortby": "pubdate", "pagesize": 100,
-    })
+    api_key = os.environ.get("SERPAPI_API_KEY", "").strip()
+    source = "SerpApi" if api_key else "Google Scholar"
     try:
-        with urlopen(f"{SCHOLAR_URL}?{profile_query}", timeout=30) as response:
-            publications = parse_publications(response.read(), response.headers.get_content_charset())
-    except (URLError, ValueError) as error:
-        raise SystemExit(f"Google Scholar sync failed: {error}") from error
+        publications = fetch_publications(api_key)
+    except HTTPError as error:
+        raise SystemExit(f"Could not fetch the publication list from {source}: HTTP {error.code}.") from None
+    except (URLError, TimeoutError):
+        raise SystemExit(f"Could not connect to {source} to fetch the publication list.") from None
+    except ValueError as error:
+        raise SystemExit(f"Could not read the publication list from {source}: {error}") from None
 
     old_snapshot = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else "[]"
     previous = json.loads(old_snapshot)
     curated = json.loads(CURATED.read_text(encoding="utf-8"))
-    added = add_descriptions(publications, previous, curated, os.environ.get("SERPAPI_API_KEY"))
+    added = add_descriptions(publications, previous, curated, api_key)
     snapshot = json.dumps(publications, ensure_ascii=False, indent=2) + "\n"
     if old_snapshot != snapshot:
         with NamedTemporaryFile(mode="w", encoding="utf-8", dir=OUTPUT.parent, delete=False) as temp:
             temp.write(snapshot)
         Path(temp.name).replace(OUTPUT)
-    print(f"Read {len(publications)} publications from Google Scholar and added {added} descriptions.")
+    print(f"Read {len(publications)} Scholar publications via {source} and added {added} descriptions.")
 
 
 if __name__ == "__main__":
